@@ -20,12 +20,12 @@ FROM courses c";
 //without using where clause -->The subquery would pull all students across all courses.
 
 $result = $conn->query($query);
-//var_dump($result);
 
+//var_dump($resut)
 if($result !== FALSE && $result->num_rows > 0){
+    //echo $result->num_rows;
     while($row = $result->fetch_assoc()){
-        //var_dump($row);
-      echo "Course: " . (isset($row['course_name']) ? $row['course_name'] : 'N/A') . "<br>";
+    echo "Course: " . (isset($row['course_name']) ? $row['course_name'] : 'N/A') . "<br>";
     echo "Total Students: " . (isset($row['total_students']) ? $row['total_students'] : 0) . "<br>";
     echo "Students: " . (isset($row['student_names']) ? $row['student_names'] : 'No students') . "<br><br>";
 
@@ -35,4 +35,17 @@ if($result !== FALSE && $result->num_rows > 0){
 }
 
 $conn->close();
+
+//$a = 5;       // integer
+//$b = "5";     // string
+
+//if ($a !== $b) {
+  //  echo "Not equal";
+//} else {
+  //  echo "Equal";
+//}
+$arr = ["Apple", "Banana"];
+var_dump($arr);
+
 ?>
+
